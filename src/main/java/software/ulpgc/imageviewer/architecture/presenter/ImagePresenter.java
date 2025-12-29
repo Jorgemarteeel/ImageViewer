@@ -1,6 +1,8 @@
-package software.ulpgc.imageviewer.architecture;
+package software.ulpgc.imageviewer.architecture.presenter;
 
-import software.ulpgc.imageviewer.architecture.ImageDisplay.Paint;
+import software.ulpgc.imageviewer.architecture.view.ImageDisplay;
+import software.ulpgc.imageviewer.architecture.view.ImageDisplay.Paint;
+import software.ulpgc.imageviewer.architecture.model.Image;
 
 public class ImagePresenter {
     private final ImageDisplay display;

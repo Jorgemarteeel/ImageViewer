@@ -1,7 +1,13 @@
-package software.ulpgc.imageviewer.application.gui;
+package software.ulpgc.imageviewer.application.main;
 
-import software.ulpgc.imageviewer.application.FileImageStore;
-import software.ulpgc.imageviewer.architecture.*;
+import software.ulpgc.imageviewer.application.gui.Desktop;
+import software.ulpgc.imageviewer.application.gui.SwingImageDisplay;
+import software.ulpgc.imageviewer.application.store.FileImageStore;
+import software.ulpgc.imageviewer.architecture.command.NextCommand;
+import software.ulpgc.imageviewer.architecture.command.PrevCommand;
+import software.ulpgc.imageviewer.architecture.io.ImageProvider;
+import software.ulpgc.imageviewer.architecture.io.ImageStore;
+import software.ulpgc.imageviewer.architecture.presenter.ImagePresenter;
 
 import java.io.File;
 import java.io.IOException;

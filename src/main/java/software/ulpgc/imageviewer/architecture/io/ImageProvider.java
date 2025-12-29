@@ -1,4 +1,6 @@
-package software.ulpgc.imageviewer.architecture;
+package software.ulpgc.imageviewer.architecture.io;
+
+import software.ulpgc.imageviewer.architecture.model.Image;
 
 import java.util.List;
 import java.util.function.Function;

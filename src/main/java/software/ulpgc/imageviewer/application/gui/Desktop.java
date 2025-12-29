@@ -1,6 +1,6 @@
 package software.ulpgc.imageviewer.application.gui;
 
-import software.ulpgc.imageviewer.architecture.Command;
+import software.ulpgc.imageviewer.architecture.command.Command;
 
 import javax.swing.*;
 import java.awt.*;

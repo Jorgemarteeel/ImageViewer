@@ -1,7 +1,7 @@
 package software.ulpgc.imageviewer.application.gui;
 
-import software.ulpgc.imageviewer.architecture.Canvas;
-import software.ulpgc.imageviewer.architecture.ImageDisplay;
+import software.ulpgc.imageviewer.architecture.view.Canvas;
+import software.ulpgc.imageviewer.architecture.view.ImageDisplay;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
