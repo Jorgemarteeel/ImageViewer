@@ -53,14 +53,14 @@ public class Desktop extends JFrame {
         layeredPane.add(imageDisplay, JLayeredPane.DEFAULT_LAYER);
 
         JPanel zoomPanel = zoomPanel();
-        zoomPanel.setBounds(700, 20, 80, 90);
+        zoomPanel.setBounds(700, 20, 48, 96);
         layeredPane.add(zoomPanel, JLayeredPane.PALETTE_LAYER);
 
         layeredPane.addComponentListener(new java.awt.event.ComponentAdapter() {
             @Override
             public void componentResized(java.awt.event.ComponentEvent e) {
                 imageDisplay.setBounds(0, 0, layeredPane.getWidth(), layeredPane.getHeight());
-                zoomPanel.setLocation(layeredPane.getWidth() - 90, 20);
+                zoomPanel.setLocation(layeredPane.getWidth() - 60, 20);
             }
         });
 
@@ -68,11 +68,25 @@ public class Desktop extends JFrame {
     }
 
     private JPanel zoomPanel() {
-        JPanel panel = new JPanel(new GridLayout(2, 1, 5, 5));
+        JPanel panel = new JPanel(new GridLayout(2, 1, 8, 8));
         panel.setOpaque(false);
-        panel.add(button("zoom_in"));
-        panel.add(button("zoom_out"));
+        panel.add(zoomButton("+", "zoom_in"));
+        panel.add(zoomButton("−", "zoom_out"));
         return panel;
+    }
+
+    private JButton zoomButton(String label, String command) {
+        JButton button = new JButton(label);
+        button.setFont(new Font("SansSerif", Font.BOLD, 18));
+        button.setForeground(Color.WHITE);
+        button.setBackground(new Color(0, 0, 0, 120));
+        button.setFocusPainted(false);
+        button.setBorderPainted(false);
+        button.setContentAreaFilled(true);
+        button.setOpaque(true);
+        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        button.addActionListener(e -> commands.get(command).execute());
+        return button;
     }
 
     private JPanel toolbar() {
@@ -86,8 +100,6 @@ public class Desktop extends JFrame {
         String label = switch (name) {
             case "prev" -> "<";
             case "next" -> ">";
-            case "zoom_in" -> "+";
-            case "zoom_out" -> "-";
             default -> name;
         };
         JButton button = new JButton(label);
