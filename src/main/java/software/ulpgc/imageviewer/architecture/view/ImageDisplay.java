@@ -4,6 +4,7 @@ public interface ImageDisplay {
 
     void on(Shift shift);
     void on(Released released);
+    void on(Zoom zoom);
 
     void paint(Paint... paints);
 
@@ -17,6 +18,9 @@ public interface ImageDisplay {
         void offset(int value);
     }
 
-    record Paint(byte[] bitmap, int offset, double scale) {}
+    interface Zoom {
+        void amount(int value);
+    }
 
+    record Paint(byte[] bitmap, int offset, double scale) {}
 }

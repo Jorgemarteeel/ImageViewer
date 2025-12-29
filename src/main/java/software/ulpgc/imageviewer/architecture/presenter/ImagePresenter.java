@@ -29,6 +29,11 @@ public class ImagePresenter {
             }
             display.paint(new Paint(image.bitmap(), 0, scale));
         });
+
+        this.display.on((ImageDisplay.Zoom) amount -> {
+            if (amount < 0) zoomIn();
+            else zoomOut();
+        });
     }
 
     public void show(Image image) {
@@ -43,7 +48,7 @@ public class ImagePresenter {
     }
 
     public void zoomOut() {
-        scale = Math.max(scale - 0.1, 0.5);
+        scale = Math.max(scale - 0.1, 1.0);
         display.paint(new Paint(image.bitmap(), 0, scale));
     }
 

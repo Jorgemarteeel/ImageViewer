@@ -6,9 +6,7 @@ import software.ulpgc.imageviewer.architecture.view.ImageDisplay;
 import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
-import java.awt.event.MouseMotionListener;
+import java.awt.event.*;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -21,12 +19,14 @@ public class SwingImageDisplay extends JPanel implements ImageDisplay {
 
     private Shift shift;
     private Released released;
+    private Zoom zoom;
     private Paint[] paints;
 
     public SwingImageDisplay() {
         MouseAdapter mouseAdapter = new MouseAdapter();
         this.addMouseListener(mouseAdapter);
         this.addMouseMotionListener(mouseAdapter);
+        this.addMouseWheelListener(mouseAdapter);
     }
 
     @Override
@@ -75,7 +75,7 @@ public class SwingImageDisplay extends JPanel implements ImageDisplay {
         }
     }
 
-    private class MouseAdapter implements MouseListener, MouseMotionListener {
+    private class MouseAdapter implements MouseListener, MouseMotionListener, MouseWheelListener {
 
         private int x;
 
@@ -94,6 +94,11 @@ public class SwingImageDisplay extends JPanel implements ImageDisplay {
             shift.offset(e.getX() - x);
         }
 
+        @Override
+        public void mouseWheelMoved(MouseWheelEvent e) {
+            zoom.amount(e.getWheelRotation());
+        }
+
         @Override public void mouseClicked(MouseEvent e) {}
         @Override public void mouseEntered(MouseEvent e) {}
         @Override public void mouseExited(MouseEvent e) {}
@@ -108,5 +113,10 @@ public class SwingImageDisplay extends JPanel implements ImageDisplay {
     @Override
     public void on(Released released) {
         this.released = released;
+    }
+
+    @Override
+    public void on(Zoom zoom) {
+        this.zoom = zoom;
     }
 }
