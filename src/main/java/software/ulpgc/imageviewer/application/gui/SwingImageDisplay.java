@@ -18,6 +18,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class SwingImageDisplay extends JPanel implements ImageDisplay {
+
     private Shift shift;
     private Released released;
     private Paint[] paints;
@@ -40,6 +41,7 @@ public class SwingImageDisplay extends JPanel implements ImageDisplay {
     }
 
     private final Map<Integer, BufferedImage> images = new HashMap<>();
+
     private BufferedImage toBufferedImage(byte[] bitmap) {
         return images.computeIfAbsent(Arrays.hashCode(bitmap), _ -> read(bitmap));
     }
@@ -55,54 +57,47 @@ public class SwingImageDisplay extends JPanel implements ImageDisplay {
     @Override
     public void paint(Graphics g) {
         g.setColor(Color.GRAY);
-        g.fillRect(0,0,this.getWidth(), this.getHeight());
+        g.fillRect(0, 0, this.getWidth(), this.getHeight());
+
         for (Paint paint : paints) {
             BufferedImage bitmap = toBufferedImage(paint.bitmap());
+
             Canvas canvas = Canvas.ofSize(this.getWidth(), this.getHeight())
                     .fit(bitmap.getWidth(), bitmap.getHeight());
-            int x = (this.getWidth() - canvas.width()) / 2;
-            int y = (this.getHeight() - canvas.height()) / 2;
-            g.drawImage(bitmap, x+paint.offset(), y, canvas.width(), canvas.height(), null);
+
+            int width = (int) (canvas.width() * paint.scale());
+            int height = (int) (canvas.height() * paint.scale());
+
+            int x = (this.getWidth() - width) / 2;
+            int y = (this.getHeight() - height) / 2;
+
+            g.drawImage(bitmap, x + paint.offset(), y, width, height, null);
         }
     }
 
     private class MouseAdapter implements MouseListener, MouseMotionListener {
+
         private int x;
 
         @Override
-        public void mouseClicked(MouseEvent e) {
-
-        }
-
-        @Override
         public void mousePressed(MouseEvent e) {
-            x =  e.getX();
+            x = e.getX();
         }
 
         @Override
         public void mouseReleased(MouseEvent e) {
-            SwingImageDisplay.this.released.offset(e.getX() - x);
-        }
-
-        @Override
-        public void mouseEntered(MouseEvent e) {
-
-        }
-
-        @Override
-        public void mouseExited(MouseEvent e) {
-
+            released.offset(e.getX() - x);
         }
 
         @Override
         public void mouseDragged(MouseEvent e) {
-            SwingImageDisplay.this.shift.offset(e.getX() - x);
+            shift.offset(e.getX() - x);
         }
 
-        @Override
-        public void mouseMoved(MouseEvent e) {
-
-        }
+        @Override public void mouseClicked(MouseEvent e) {}
+        @Override public void mouseEntered(MouseEvent e) {}
+        @Override public void mouseExited(MouseEvent e) {}
+        @Override public void mouseMoved(MouseEvent e) {}
     }
 
     @Override
@@ -114,29 +109,4 @@ public class SwingImageDisplay extends JPanel implements ImageDisplay {
     public void on(Released released) {
         this.released = released;
     }
-
-
-
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

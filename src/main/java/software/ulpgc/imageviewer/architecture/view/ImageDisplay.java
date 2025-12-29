@@ -17,6 +17,6 @@ public interface ImageDisplay {
         void offset(int value);
     }
 
-    public record Paint(byte[] bitmap, int offset) {}
+    record Paint(byte[] bitmap, int offset, double scale) {}
 
 }

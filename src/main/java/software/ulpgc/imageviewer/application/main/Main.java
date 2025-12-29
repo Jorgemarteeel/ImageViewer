@@ -5,6 +5,8 @@ import software.ulpgc.imageviewer.application.gui.SwingImageDisplay;
 import software.ulpgc.imageviewer.application.store.FileImageStore;
 import software.ulpgc.imageviewer.architecture.command.NextCommand;
 import software.ulpgc.imageviewer.architecture.command.PrevCommand;
+import software.ulpgc.imageviewer.architecture.command.ZoomInCommand;
+import software.ulpgc.imageviewer.architecture.command.ZoomOutCommand;
 import software.ulpgc.imageviewer.architecture.io.ImageProvider;
 import software.ulpgc.imageviewer.architecture.io.ImageStore;
 import software.ulpgc.imageviewer.architecture.presenter.ImagePresenter;
@@ -24,8 +26,10 @@ public class Main {
         ImagePresenter imagePresenter = new ImagePresenter(imageDisplay);
         imagePresenter.show(imageProvider.first(Main::readImage));
         Desktop.create(imageDisplay)
-                .put("next", new NextCommand(imagePresenter))
                 .put("prev", new PrevCommand(imagePresenter))
+                .put("next", new NextCommand(imagePresenter))
+                .put("zoom_in", new ZoomInCommand(imagePresenter))
+                .put("zoom_out", new ZoomOutCommand(imagePresenter))
                 .setVisible(true);
     }
 
@@ -36,6 +40,4 @@ public class Main {
             throw new RuntimeException(e);
         }
     }
-
-
 }
