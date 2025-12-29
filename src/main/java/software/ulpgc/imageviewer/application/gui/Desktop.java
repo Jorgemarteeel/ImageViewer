@@ -4,6 +4,7 @@ import software.ulpgc.imageviewer.architecture.command.Command;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
@@ -12,6 +13,7 @@ import static java.awt.BorderLayout.SOUTH;
 import static java.awt.FlowLayout.CENTER;
 
 public class Desktop extends JFrame {
+
     private final Map<String, Command> commands;
 
     public static Desktop create(SwingImageDisplay imageDisplay) throws IOException {
@@ -28,6 +30,16 @@ public class Desktop extends JFrame {
         this.setLocationRelativeTo(null);
         this.getContentPane().add(imageDisplay);
 
+        this.addKeyListener(new java.awt.event.KeyAdapter() {
+            @Override
+            public void keyPressed(java.awt.event.KeyEvent e) {
+                switch (e.getKeyCode()) {
+                    case KeyEvent.VK_LEFT -> commands.get("prev").execute();
+                    case KeyEvent.VK_RIGHT -> commands.get("next").execute();
+                }
+            }
+        });
+        this.setFocusable(true);
     }
 
     private void createToolbar() {
@@ -52,5 +64,3 @@ public class Desktop extends JFrame {
         return this;
     }
 }
-
-
